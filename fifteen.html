@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Multicolor Dropdown</title>
+    </head>
+    
+    <body>
+        <h3>Multicolor Dropdown List</h3>
+        <select id="colorList">
+            <option>Red</option>
+            <option>Green</option>
+            <option>Blue</option>
+            <option>Yellow</option>
+            <option>Purple</option>
+            <option>Orange</option>
+        </select>
+        
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(document).ready(function () {
+                $("#colorList option").eq(0).css("background-color", "red");
+                $("#colorList option").eq(1).css("background-color", "green");
+                $("#colorList option").eq(2).css("background-color", "lightblue");
+                $("#colorList option").eq(3).css("background-color", "yellow");
+                $("#colorList option").eq(4).css("background-color", "violet");
+                $("#colorList option").eq(5).css("background-color", "orange");
+            });
+        </script>
+    </body>
+
+</html>

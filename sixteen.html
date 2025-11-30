@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Upload Validation</title>
+</head>
+
+<body>
+    
+    <h3>Upload Your Resume</h3>
+    
+    <input type="file" id="resumeFile">
+    <span id="msg" style="color:red; display:block; margin-top:6px;"></span>
+    <br>
+    <button id="uploadBtn">Submit</button>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            $("#uploadBtn").click(function () {
+                var filePath = $("#resumeFile").val();
+                var msg = $("#msg");
+                var allowed = /(\.pdf|\.doc|\.docx)$/i;
+                if (!filePath) {
+                    msg.text("Please select a file first.");
+                } 
+                else if (!allowed.test(filePath)) {
+                    msg.text("Invalid file! Only .pdf, .doc, or .docx allowed.");
+                    $("#resumeFile").val("");
+                } 
+                else {
+                    msg.css("color", "green").text("File is valid. Upload successful!");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

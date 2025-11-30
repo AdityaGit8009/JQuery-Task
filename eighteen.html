@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Random Body Color</title>
+    </head>
+
+    <body>
+
+        <h2 id="txt">Click Anywhere to Change Background Color</h2>
+
+        <!-- jQuery CDN -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(function () {
+                $("body").click(function () {
+                    var randomColor1 = "#" + Math.floor(Math.random() * 16777215).toString(16);
+                    $("body").css("background-color", randomColor1);
+                    var randomColor2 = "#" + Math.floor(Math.random() * 16777215).toString(16);
+                    $("#txt").css("color", randomColor2);
+                });
+            });
+        </script>
+
+    </body>
+
+</html>

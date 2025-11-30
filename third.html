@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tallest Person Finder</title>
+    </head>
+
+    <body>
+        Enter Height of Person 1 :
+        <input type="number" id="h1"><br>
+
+        Enter Height of Person 2 :
+        <input type="number" id="h2"><br>
+
+        Enter Height of Person 3 :
+        <input type="number" id="h3"><br><br>
+
+        <button id="check">Find Tallest</button>
+
+        <p>Result : <span id="result"></span></p>
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <script>
+            $(function () {
+                $("#check").click(function () {
+                    var a = parseFloat($("#h1").val());
+                    var b = parseFloat($("#h2").val());
+                    var c = parseFloat($("#h3").val());
+
+                    var tallest = (a > b && a > c) ? "Person 1" :
+                        (b > a && b > c) ? "Person 2" :
+                            (c > a && c > b) ? "Person 3" :
+                                "All persons are same height";
+
+                    $("#result").text(tallest);
+                });
+            });
+        </script>
+
+    </body>
+
+</html>

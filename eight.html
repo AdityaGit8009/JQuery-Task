@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Change Div Color</title>
+    </head>
+
+    <body>
+
+        <div>Div 1</div>
+        <div>Div 2</div>
+        <div>Div 3</div>
+        <div>Div 4</div>
+
+        <br>
+        <input type="button" id="btn" value="Highlight 2nd Div">
+
+        <!-- jQuery CDN -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <script>
+            $(function () {
+                $("#btn").click(function () {
+                    $("div").eq(1).css("background-color", "lightgreen");
+                });
+            });
+        </script>
+
+    </body>
+
+</html>

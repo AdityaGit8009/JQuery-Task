@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Simple PIN Validation</title>
+    </head>
+    <body>
+        Enter PIN :
+        <input type="text" id="pin" maxlength="6">
+        <button id="btn">Check</button>
+        <p id="msg"></p>
+        
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(function () {
+                $("#btn").click(function () {
+                    var pin = $("#pin").val();
+                    var pattern = /^[1-9][0-9]{5}$/;
+                    if (pattern.test(pin)) {
+                        $("#msg").css("color", "green").text("Valid PIN Code");
+                    } else {
+                        $("#msg").css("color", "red").text("Invalid PIN Code");
+                    }
+                });
+            });
+        </script>
+
+    </body>
+
+</html>

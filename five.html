@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Change Image Size</title>
+    </head>
+
+    <body>
+        Enter Height:
+        <input type="number" id="h"> <br><br>
+        Enter Width:
+        <input type="number" id="w"> <br><br>
+        <input type="button" id="btn" value="Apply Size"> <br><br>
+        <img id="img1" src="topHighlights-cm-yogi.webp" alt="Sample Image">
+
+        <!-- jQuery CDN -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <script>
+            $(function () {
+                $("#btn").click(function () {
+                    var height = $("#h").val();
+                    var width = $("#w").val();
+                    $("#img1").attr("height", height);
+                    $("#img1").attr("width", width);
+                });
+            });
+        </script>
+
+    </body>
+
+</html>

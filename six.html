@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>UL to Dropdown</title>
+    </head>
+    <body>
+        <ul id="myList">
+            <li>Pen</li>
+            <li>Book</li>
+            <li>Mobile</li>
+            <li>Laptop</li>
+        </ul>
+        <br>
+        <select id="myDropdown">
+            <option value="">--Select Item--</option>
+        </select>
+        <!-- jQuery CDN -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(function () {
+                $("#myList li").each(function () {
+                    var text = $(this).text();
+                    var option = $("<option></option>").val(text).text(text);
+                    $("#myDropdown").append(option);
+                });
+            });
+        </script>
+    </body>
+</html>

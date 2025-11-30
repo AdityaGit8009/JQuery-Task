@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>jQuery Operations</title>
+    </head>
+
+    <body>
+
+        Enter First Number :
+        <input type="number" id="num1"><br>
+
+        Enter Second Number :
+        <input type="number" id="num2"><br><br>
+
+        <button id="add">Add</button>
+        <button id="sub">Subtract</button>
+        <button id="mul">Multiply</button>
+        <button id="div">Divide</button>
+        <p>Result : <span id="result"></span></p>
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <script>
+            $(function () {
+
+                $("#add").click(function () {
+                    var a = parseFloat($("#num1").val());
+                    var b = parseFloat($("#num2").val());
+                    $("#result").text(a + b);
+                });
+
+                $("#sub").click(function () {
+                    var a = parseFloat($("#num1").val());
+                    var b = parseFloat($("#num2").val());
+                    $("#result").text(a - b);
+                });
+
+                $("#mul").click(function () {
+                    var a = parseFloat($("#num1").val());
+                    var b = parseFloat($("#num2").val());
+                    $("#result").text(a * b);
+                });
+
+                $("#div").click(function () {
+                    var a = parseFloat($("#num1").val());
+                    var b = parseFloat($("#num2").val());
+                    if (b == 0) {
+                        $("#result").css("color", "red").text("Cannot Divide by Zero!");
+                    } else {
+                        $("#result").css("color", "green").text(a / b);
+                    }
+                });
+
+            });
+        </script>
+
+    </body>
+
+</html>

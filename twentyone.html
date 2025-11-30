@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Show/Hide/Toggle Image</title>
+    </head>
+    
+    <body>
+        
+        <h3>Image Control with jQuery</h3>
+
+        <img id="myImg" src="topHighlights-cucet-toppers.webp" alt="Sample Image"><br>
+
+        <button id="btnShow">Show</button>
+        <button id="btnHide">Hide</button>
+        <button id="btnToggle">Show/Hide</button>
+        
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(function () {
+                $("#btnShow").click(function () {
+                    $("#myImg").show();
+                });
+
+                $("#btnHide").click(function () {
+                    $("#myImg").hide();
+                });
+
+                $("#btnToggle").click(function () {
+                    $("#myImg").toggle();
+                });
+            });
+        </script>
+
+    </body>
+
+</html>

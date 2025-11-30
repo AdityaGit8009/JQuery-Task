@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Div Content Swap</title>
+</head>
+<body>
+
+    <input type="button" id="btn1" value="Swap by Button 1">
+    <div id="div1" style="width:200px; height:200px; border:1px solid black;">
+        Content of Div 1
+    </div>
+
+    <br><br>
+
+    <input type="button" id="btn2" value="Swap by Button 2">
+    <div id="div2" style="width:200px; height:200px; border:1px solid black;">
+        Content of Div 2
+    </div>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(function(){
+            function swap(){
+                var temp = $("#div1").html();
+                $("#div1").html($("#div2").html());
+                $("#div2").html(temp);
+            }
+
+            $("#btn1").click(swap);
+            $("#btn2").click(swap);
+        });
+    </script>
+
+</body>
+</html>

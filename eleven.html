@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Add Items to Menu</title>
+    </head>
+
+    <body>
+
+        <select id="itemList">
+            <option value="">-- Select Item --</option>
+            <option>Home</option>
+            <option>About</option>
+            <option>Services</option>
+            <option>Contact</option>
+        </select>
+
+        <input type="button" id="btnAdd" value="Add to Menu">
+
+        <ul id="menu"></ul>
+
+        <!-- jQuery CDN -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <script>
+            $(function () {
+                $("#btnAdd").click(function () {
+                    var item = $("#itemList").val();
+                    if (item !== "") {
+                        $("#menu").append("<li>" + item + "</li>");
+                    }
+                });
+            });
+        </script>
+
+    </body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown to OL List</title>
+</head>
+<body>
+
+    <select id="mySelect">
+        <option>Apple</option>
+        <option>Mango</option>
+        <option>Banana</option>
+        <option>Orange</option>
+        <option>Grapes</option>
+    </select>
+
+    <br><br>
+
+    <input type="button" id="btn" value="Show Items">
+
+    <ol id="result"></ol>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(function(){
+            $("#btn").click(function(){
+                $("#result").html("");
+
+                $("#mySelect option").each(function(){
+                    var txt = $(this).text();
+                    $("#result").append("<li>" + txt + "</li>");
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

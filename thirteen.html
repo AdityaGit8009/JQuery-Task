@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Dynamic Dropdown List</title>
+    </head>
+    <body>
+        Enter Item:
+        <input type="text" id="txtItem">
+        <br><br>
+        <input type="button" id="addLast" value="Add After All">
+        <input type="button" id="addFirst" value="Add Before First">
+        <input type="button" id="addAfterFirst" value="Add After First">
+        <input type="button" id="emptyList" value="Empty All Items">
+        <input type="button" id="removeList" value="Remove Dropdown">
+        <br><br>
+        <select id="myDropdown">
+            <option>Apple</option>
+            <option>Mango</option>
+            <option>Banana</option>
+        </select>
+        <!-- jQuery CDN -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <script>
+            $(function () {
+                $("#addLast").click(function () {
+                    var item = $("#txtItem").val();
+                    if (item !== "") {
+                        $("#myDropdown").append("<option>" + item + "</option>");
+                    }
+                });
+                $("#addFirst").click(function () {
+                    var item = $("#txtItem").val();
+                    if (item !== "") {
+                        $("#myDropdown").prepend("<option>" + item + "</option>");
+                    }
+                });
+                $("#addAfterFirst").click(function () {
+                    var item = $("#txtItem").val();
+                    if (item !== "") {
+                        $("#myDropdown option").eq(0).after("<option>" + item + "</option>");
+                    }
+                });
+                $("#emptyList").click(function () {
+                    $("#myDropdown").empty();
+                });
+                $("#removeList").click(function () {
+                    $("#myDropdown").remove();
+                });
+            });
+        </script>
+    </body>
+</html>

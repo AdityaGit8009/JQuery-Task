@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even Odd List Coloring</title>
+</head>
+<body>
+    
+    <h3>Color Even & Odd List Items</h3>
+    
+    <ol id="myList">
+        <li>Java</li>
+        <li>Python</li>
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>Node.js</li>
+    </ol>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#myList li:even").css("background-color", "green");
+            $("#myList li:odd").css("background-color", "blue");
+        });
+    </script>
+
+</body>
+</html>

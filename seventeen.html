@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Focus & Blur Styling</title>
+
+    </head>
+    
+    <body>
+        
+        Enter Name :
+        <input type="text" id="txt"><br><br>
+        <!-- jQuery CDN -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(function () {
+                $("#txt").focus(function () {
+                    $(this).addClass("focusStyle");
+                    $("#txt").css("background-color", "red")
+                    $("#txt").css("border", "2px solid yellow")
+                    $("#txt").css("border-radius", "6px")
+                    $("#txt").css("outline", "none")
+                    $("#txt").css("color", "white")
+                });
+
+                $("#txt").blur(function () {
+                    $(this).removeClass("focusStyle");
+                });
+            });
+        </script>
+
+    </body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Input Validation</title>
+    <style>
+        .errormsg {
+            color: red;
+            font-size: 14px;
+            display: none;
+            margin: 0 0 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Fill Your Details</h2><br><br>
+
+    Enter Your Name
+    <input type="text" id="name" />
+    <p class="errormsg" id="nameError">Please fill your name</p><br>
+    
+    <input type="button" id="submitBtn" value="Submit">
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function(){
+            $("#submitBtn").click(function(){
+                var name = $("#name").val().trim();
+                var valid = true;
+
+                if(name === ""){
+                    $("#nameError").show();
+                    valid = false;
+                } else {
+                    $("#nameError").hide();
+                }
+
+                if(valid){
+                    alert("Form submitted successfully!");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
