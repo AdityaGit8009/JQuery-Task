@@ -3,25 +3,28 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>Simple PIN Validation</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Postal PIN Code Validation</title>
     </head>
     <body>
-        Enter PIN :
-        <input type="text" id="pin" maxlength="6">
-        <button id="btn">Check</button>
-        <p id="msg"></p>
+        <form id="pinForm" novalidate>
+            <label for="pin">Postal PIN code</label>
+            <input type="text" id="pin" inputmode="numeric" autocomplete="postal-code"
+                   aria-describedby="pinHint" required>
+            <button type="submit" id="btn">Check</button>
+            <p id="pinHint">Use six digits. The first digit must be 1 through 9.</p>
+            <p id="msg" role="status"></p>
+        </form>
         
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script>
             $(function () {
-                $("#btn").click(function () {
-                    var pin = $("#pin").val();
-                    var pattern = /^[1-9][0-9]{5}$/;
-                    if (pattern.test(pin)) {
-                        $("#msg").css("color", "green").text("Valid PIN Code");
-                    } else {
-                        $("#msg").css("color", "red").text("Invalid PIN Code");
-                    }
+                $("#pinForm").on("submit", function (event) {
+                    event.preventDefault();
+                    const input = $("#pin");
+                    const valid = /^[1-9][0-9]{5}$/.test(input.val().trim());
+                    input.attr("aria-invalid", String(!valid));
+                    $("#msg").text(valid ? "Valid PIN code format." : "Invalid PIN code format.");
                 });
             });
         </script>
