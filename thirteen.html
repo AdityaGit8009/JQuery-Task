@@ -5,7 +5,7 @@
         <title>Dynamic Dropdown List</title>
     </head>
     <body>
-        Enter Item:
+        <label for="txtItem">New option</label>
         <input type="text" id="txtItem">
         <br><br>
         <input type="button" id="addLast" value="Add After All">
@@ -14,36 +14,36 @@
         <input type="button" id="emptyList" value="Empty All Items">
         <input type="button" id="removeList" value="Remove Dropdown">
         <br><br>
+        <label for="myDropdown">Items</label>
         <select id="myDropdown">
             <option>Apple</option>
             <option>Mango</option>
             <option>Banana</option>
         </select>
+        <p id="listStatus" role="status"></p>
         <!-- jQuery CDN -->
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
         <script>
             $(function () {
-                $("#addLast").click(function () {
-                    var item = $("#txtItem").val();
-                    if (item !== "") {
-                        $("#myDropdown").append("<option>" + item + "</option>");
+                $("#addLast, #addFirst, #addAfterFirst").on("click", function () {
+                    const item = $("#txtItem").val().trim();
+                    if (!item) {
+                        $("#listStatus").text("Enter an item to add.");
+                        $("#txtItem").trigger("focus");
+                        return;
                     }
-                });
-                $("#addFirst").click(function () {
-                    var item = $("#txtItem").val();
-                    if (item !== "") {
-                        $("#myDropdown").prepend("<option>" + item + "</option>");
-                    }
-                });
-                $("#addAfterFirst").click(function () {
-                    var item = $("#txtItem").val();
-                    if (item !== "") {
-                        $("#myDropdown option").eq(0).after("<option>" + item + "</option>");
-                    }
+                    const list = $("#myDropdown");
+                    const option = $("<option>").text(item);
+                    const first = list.children().first();
+                    if (this.id === "addFirst") list.prepend(option);
+                    else if (this.id === "addAfterFirst" && first.length) first.after(option);
+                    else list.append(option);
+                    $("#listStatus").text("Added " + item + ".");
                 });
                 $("#emptyList").click(function () {
                     $("#myDropdown").empty();
+                    $("#listStatus").text("All items removed.");
                 });
                 $("#removeList").click(function () {
                     $("#myDropdown").remove();
