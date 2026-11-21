@@ -19,9 +19,19 @@
                     const color = Math.floor(Math.random() * 0x1000000);
                     return "#" + color.toString(16).padStart(6, "0");
                 }
+                function textColor(background) {
+                    const channels = background.slice(1).match(/../g).map(function (hex) {
+                        const value = parseInt(hex, 16) / 255;
+                        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+                    });
+                    const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+                    const blackContrast = (luminance + 0.05) / 0.05;
+                    const whiteContrast = 1.05 / (luminance + 0.05);
+                    return blackContrast >= whiteContrast ? "#000000" : "#ffffff";
+                }
                 $("body").click(function () {
-                    $("body").css("background-color", randomColor());
-                    $("#txt").css("color", randomColor());
+                    const background = randomColor();
+                    $("body").css({ backgroundColor: background, color: textColor(background) });
                 });
             });
         </script>
