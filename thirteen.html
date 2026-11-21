@@ -14,7 +14,7 @@
         <input type="button" id="emptyList" value="Empty All Items">
         <input type="button" id="removeList" value="Remove Dropdown">
         <br><br>
-        <label for="myDropdown">Items</label>
+        <label id="listLabel" for="myDropdown">Items</label>
         <select id="myDropdown">
             <option>Apple</option>
             <option>Mango</option>
@@ -26,6 +26,7 @@
 
         <script>
             $(function () {
+                const list = $("#myDropdown");
                 $("#addLast, #addFirst, #addAfterFirst").on("click", function () {
                     const item = $("#txtItem").val().trim();
                     if (!item) {
@@ -33,7 +34,6 @@
                         $("#txtItem").trigger("focus");
                         return;
                     }
-                    const list = $("#myDropdown");
                     const option = $("<option>").text(item);
                     const first = list.children().first();
                     if (this.id === "addFirst") list.prepend(option);
@@ -42,11 +42,17 @@
                     $("#listStatus").text("Added " + item + ".");
                 });
                 $("#emptyList").click(function () {
-                    $("#myDropdown").empty();
+                    list.empty();
                     $("#listStatus").text("All items removed.");
                 });
-                $("#removeList").click(function () {
-                    $("#myDropdown").remove();
+                $("#removeList").on("click", function () {
+                    const removing = list[0].isConnected;
+                    if (removing) list.detach();
+                    else list.insertAfter("#listLabel");
+                    $("#listLabel").prop("hidden", removing);
+                    $("#txtItem, #addLast, #addFirst, #addAfterFirst, #emptyList").prop("disabled", removing);
+                    $(this).val(removing ? "Restore Dropdown" : "Remove Dropdown");
+                    $("#listStatus").text(removing ? "Dropdown removed." : "Dropdown restored.");
                 });
             });
         </script>
