@@ -7,6 +7,7 @@
 </head>
 <body>
 
+    <label for="mySelect">Fruit options</label>
     <select id="mySelect">
         <option>Apple</option>
         <option>Mango</option>
@@ -19,18 +20,16 @@
 
     <input type="button" id="btn" value="Show Items">
 
-    <ol id="result"></ol>
+    <ol id="result" aria-live="polite"></ol>
     <!-- jQuery CDN -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <script>
         $(function(){
             $("#btn").click(function(){
-                $("#result").html("");
-
-                $("#mySelect option").each(function(){
-                    var txt = $(this).text();
-                    $("#result").append("<li>" + txt + "</li>");
+                const result = $("#result").empty();
+                $("#mySelect option").each(function () {
+                    $("<li>").text(this.label).appendTo(result);
                 });
             });
         });
