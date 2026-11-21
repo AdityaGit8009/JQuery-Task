@@ -5,53 +5,55 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>jQuery Operations</title>
+        <style>
+            #result.error { color: #a11; }
+        </style>
     </head>
 
     <body>
 
-        Enter First Number :
-        <input type="number" id="num1"><br>
+        <label for="num1">First number</label>
+        <input type="number" id="num1" step="any"><br>
 
-        Enter Second Number :
-        <input type="number" id="num2"><br><br>
+        <label for="num2">Second number</label>
+        <input type="number" id="num2" step="any"><br><br>
 
         <button id="add">Add</button>
         <button id="sub">Subtract</button>
         <button id="mul">Multiply</button>
         <button id="div">Divide</button>
-        <p>Result : <span id="result"></span></p>
+        <p>Result: <span id="result" role="status"></span></p>
 
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
         <script>
             $(function () {
 
-                $("#add").click(function () {
-                    var a = parseFloat($("#num1").val());
-                    var b = parseFloat($("#num2").val());
-                    $("#result").text(a + b);
-                });
+                const operations = {
+                    add: (a, b) => a + b,
+                    sub: (a, b) => a - b,
+                    mul: (a, b) => a * b,
+                    div: (a, b) => a / b
+                };
 
-                $("#sub").click(function () {
-                    var a = parseFloat($("#num1").val());
-                    var b = parseFloat($("#num2").val());
-                    $("#result").text(a - b);
-                });
-
-                $("#mul").click(function () {
-                    var a = parseFloat($("#num1").val());
-                    var b = parseFloat($("#num2").val());
-                    $("#result").text(a * b);
-                });
-
-                $("#div").click(function () {
-                    var a = parseFloat($("#num1").val());
-                    var b = parseFloat($("#num2").val());
-                    if (b == 0) {
-                        $("#result").css("color", "red").text("Cannot Divide by Zero!");
-                    } else {
-                        $("#result").css("color", "green").text(a / b);
+                $("#add, #sub, #mul, #div").on("click", function () {
+                    const a = $("#num1").prop("valueAsNumber");
+                    const b = $("#num2").prop("valueAsNumber");
+                    const result = $("#result");
+                    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+                        result.addClass("error").text("Enter both numbers.");
+                        return;
                     }
+                    if (this.id === "div" && b === 0) {
+                        result.addClass("error").text("Cannot divide by zero.");
+                        return;
+                    }
+                    const answer = operations[this.id](a, b);
+                    if (!Number.isFinite(answer)) {
+                        result.addClass("error").text("The result is outside the supported number range.");
+                        return;
+                    }
+                    result.removeClass("error").text(answer);
                 });
 
             });
