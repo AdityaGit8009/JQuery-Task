@@ -12,23 +12,25 @@
 
         <img id="myImg" src="topHighlights-cucet-toppers.webp" alt="Sample Image"><br>
 
-        <button id="btnShow">Show</button>
-        <button id="btnHide">Hide</button>
-        <button id="btnToggle">Show/Hide</button>
+        <button id="btnShow" aria-controls="myImg" disabled>Show</button>
+        <button id="btnHide" aria-controls="myImg">Hide</button>
+        <button id="btnToggle" aria-controls="myImg" aria-expanded="true">Show/Hide</button>
         
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script>
             $(function () {
-                $("#btnShow").click(function () {
-                    $("#myImg").show();
-                });
+                const image = $("#myImg");
+                function setVisible(visible) {
+                    image.toggle(visible);
+                    $("#btnShow").prop("disabled", visible);
+                    $("#btnHide").prop("disabled", !visible);
+                    $("#btnToggle").attr("aria-expanded", String(visible));
+                }
 
-                $("#btnHide").click(function () {
-                    $("#myImg").hide();
-                });
-
-                $("#btnToggle").click(function () {
-                    $("#myImg").toggle();
+                $("#btnShow").on("click", () => setVisible(true));
+                $("#btnHide").on("click", () => setVisible(false));
+                $("#btnToggle").on("click", function () {
+                    setVisible($(this).attr("aria-expanded") === "false");
                 });
             });
         </script>
