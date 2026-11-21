@@ -6,27 +6,31 @@
 </head>
 <body>
 
-    <input type="button" id="btn1" value="Swap by Button 1">
+    <input type="button" id="btn1" value="Swap by Button 1" aria-controls="div1 div2">
     <div id="div1" style="width:200px; height:200px; border:1px solid black;">
         Content of Div 1
     </div>
 
     <br><br>
 
-    <input type="button" id="btn2" value="Swap by Button 2">
+    <input type="button" id="btn2" value="Swap by Button 2" aria-controls="div1 div2">
     <div id="div2" style="width:200px; height:200px; border:1px solid black;">
         Content of Div 2
     </div>
+    <p id="swapStatus" role="status"></p>
 
     <!-- jQuery CDN -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <script>
         $(function(){
-            function swap(){
-                var temp = $("#div1").html();
-                $("#div1").html($("#div2").html());
-                $("#div2").html(temp);
+            function swap() {
+                const first = $("#div1");
+                const second = $("#div2");
+                const firstContents = first.contents().detach();
+                first.append(second.contents().detach());
+                second.append(firstContents);
+                $("#swapStatus").text("First box now contains: " + first.text().trim());
             }
 
             $("#btn1").click(swap);
