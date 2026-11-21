@@ -3,7 +3,12 @@
 
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Change Image Size</title>
+        <style>
+            .image-frame { max-width: 100%; overflow: auto; }
+            #img1:not([width]) { max-width: 100%; height: auto; }
+        </style>
     </head>
 
     <body>
@@ -15,7 +20,9 @@
             <button type="submit" id="btn">Apply Size</button>
             <p id="sizeStatus" role="status"></p>
         </form>
-        <img id="img1" src="topHighlights-cm-yogi.webp" alt="Sample Image">
+        <div class="image-frame">
+            <img id="img1" src="topHighlights-cm-yogi.webp" alt="Sample Image">
+        </div>
 
         <!-- jQuery CDN -->
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
