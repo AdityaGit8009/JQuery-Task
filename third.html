@@ -8,34 +8,45 @@
     </head>
 
     <body>
-        Enter Height of Person 1 :
-        <input type="number" id="h1"><br>
-
-        Enter Height of Person 2 :
-        <input type="number" id="h2"><br>
-
-        Enter Height of Person 3 :
-        <input type="number" id="h3"><br><br>
-
-        <button id="check">Find Tallest</button>
-
-        <p>Result : <span id="result"></span></p>
+        <form id="heights" novalidate>
+            <label for="h1">Height of person 1</label>
+            <input type="number" id="h1" step="any" required><br>
+            <label for="h2">Height of person 2</label>
+            <input type="number" id="h2" step="any" required><br>
+            <label for="h3">Height of person 3</label>
+            <input type="number" id="h3" step="any" required><br><br>
+            <button type="submit" id="check">Find Tallest</button>
+        </form>
+        <p>Result: <span id="result" role="status"></span></p>
 
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
         <script>
             $(function () {
-                $("#check").click(function () {
-                    var a = parseFloat($("#h1").val());
-                    var b = parseFloat($("#h2").val());
-                    var c = parseFloat($("#h3").val());
+                $("#heights").on("submit", function (event) {
+                    event.preventDefault();
+                    const heights = $("#heights input").map(function () {
+                        return this.valueAsNumber;
+                    }).get();
+                    const result = $("#result");
+                    if (heights.some(height => !Number.isFinite(height) || height <= 0)) {
+                        result.text("Enter a positive height for each person, using the same unit.");
+                        return;
+                    }
 
-                    var tallest = (a > b && a > c) ? "Person 1" :
-                        (b > a && b > c) ? "Person 2" :
-                            (c > a && c > b) ? "Person 3" :
-                                "All persons are same height";
+                    const maximum = Math.max(...heights);
+                    const tallest = [];
+                    heights.forEach(function (height, index) {
+                        if (height === maximum) tallest.push("Person " + (index + 1));
+                    });
 
-                    $("#result").text(tallest);
+                    if (tallest.length === 3) {
+                        result.text("All three people are the same height.");
+                    } else if (tallest.length === 2) {
+                        result.text(tallest.join(" and ") + " are tied for tallest.");
+                    } else {
+                        result.text(tallest[0] + " is tallest.");
+                    }
                 });
             });
         </script>
