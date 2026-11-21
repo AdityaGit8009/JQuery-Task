@@ -5,11 +5,20 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Random Body Color</title>
+        <style>
+            body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+            #colorArea { flex: 1; padding: 1rem; }
+            a { color: inherit; }
+        </style>
     </head>
 
     <body>
 
-        <h2 id="txt">Click Anywhere to Change Background Color</h2>
+        <main id="colorArea">
+            <h1 id="txt">Click anywhere in this area to change the background color</h1>
+            <button type="button" id="changeColor">Change color</button>
+            <output id="colorValue" for="changeColor"></output>
+        </main>
 
         <!-- jQuery CDN -->
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -29,9 +38,10 @@
                     const whiteContrast = 1.05 / (luminance + 0.05);
                     return blackContrast >= whiteContrast ? "#000000" : "#ffffff";
                 }
-                $("body").click(function () {
+                $("#colorArea").on("click", function () {
                     const background = randomColor();
                     $("body").css({ backgroundColor: background, color: textColor(background) });
+                    $("#colorValue").text(background);
                 });
             });
         </script>
