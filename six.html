@@ -3,6 +3,9 @@
     <head>
         <meta charset="UTF-8">
         <title>UL to Dropdown</title>
+        <style>
+            #myList .selected { font-weight: bold; text-decoration: underline; }
+        </style>
     </head>
     <body>
         <ul id="myList">
@@ -12,17 +15,24 @@
             <li>Laptop</li>
         </ul>
         <br>
-        <select id="myDropdown">
+        <label for="myDropdown">Choose an item to highlight in the list</label>
+        <select id="myDropdown" aria-controls="myList">
             <option value="">--Select Item--</option>
         </select>
         <!-- jQuery CDN -->
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script>
             $(function () {
-                $("#myList li").each(function () {
-                    var text = $(this).text();
-                    var option = $("<option></option>").val(text).text(text);
+                const items = $("#myList > li");
+                items.each(function () {
+                    const text = $(this).text().trim();
+                    const option = $("<option>").val(text).text(text);
                     $("#myDropdown").append(option);
+                });
+                $("#myDropdown").on("change", function () {
+                    items.removeClass("selected");
+                    const index = this.selectedIndex - 1;
+                    if (index >= 0) items.eq(index).addClass("selected");
                 });
             });
         </script>
