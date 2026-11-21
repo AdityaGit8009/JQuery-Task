@@ -4,17 +4,23 @@
     <head>
         <meta charset="UTF-8">
         <title>Change Div Color</title>
+        <style>
+            #boxes .highlighted { background-color: lightgreen; font-weight: bold; }
+        </style>
     </head>
 
     <body>
 
-        <div>Div 1</div>
-        <div>Div 2</div>
-        <div>Div 3</div>
-        <div>Div 4</div>
+        <section id="boxes" aria-label="Sample boxes">
+            <div>Div 1</div>
+            <div>Div 2</div>
+            <div>Div 3</div>
+            <div>Div 4</div>
+        </section>
 
         <br>
-        <input type="button" id="btn" value="Highlight 2nd Div">
+        <input type="button" id="btn" value="Highlight 2nd Div" aria-controls="boxes">
+        <p id="boxStatus" role="status"></p>
 
         <!-- jQuery CDN -->
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -22,7 +28,9 @@
         <script>
             $(function () {
                 $("#btn").click(function () {
-                    $("div").eq(1).css("background-color", "lightgreen");
+                    const box = $("#boxes > div").eq(1);
+                    box.addClass("highlighted");
+                    $("#boxStatus").text(box.text() + " is highlighted.");
                 });
             });
         </script>
