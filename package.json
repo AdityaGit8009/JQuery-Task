@@ -1,0 +1,11 @@
+{
+  "name": "jquery-task-exercises",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-concurrency=1"
+  },
+  "devDependencies": {
+    "jquery": "3.6.0",
+    "playwright": "1.65.1"
+  }
+}

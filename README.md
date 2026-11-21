@@ -16,7 +16,19 @@ The examples load jQuery from `code.jquery.com` when you open them, so the brows
 
 - [Arithmetic operations](second.html) demonstrates button events and reading input values.
 - [Add items to a menu](eleven.html) demonstrates inserting items into an existing list.
-- [Resume upload validation](sixteen.html) demonstrates checking a selected file in the browser.
+- [Resume file validation](sixteen.html) demonstrates checking a selected file extension in the browser.
 - [Image controls](twentyone.html) demonstrates showing, hiding and toggling an image.
 
 Each HTML file contains the markup and event handlers for that exercise.
+
+## Browser tests
+
+With Node.js 20 or newer and npm installed, run these commands from the repository root.
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The tests start a temporary local server and run the exercises in Chromium. They load the same jQuery version from the pinned npm package. To use an existing Chromium or Chrome installation, set the environment variable `BROWSER_PATH` to its executable path.
