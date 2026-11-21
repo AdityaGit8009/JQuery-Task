@@ -4,11 +4,15 @@
     <head>
         <meta charset="UTF-8">
         <title>Change Table Row Color</title>
+        <style>
+            #myTable .highlighted { background-color: #ffd7d7; font-weight: bold; }
+        </style>
     </head>
 
     <body>
 
         <table border="1" id="myTable">
+            <caption>Sample rows</caption>
             <tr>
                 <td>Row 1</td>
             </tr>
@@ -24,13 +28,16 @@
         </table>
 
         <br>
-        <input type="button" id="btn" value="Highlight 3rd Row">
+        <input type="button" id="btn" value="Highlight 3rd Row" aria-controls="myTable">
+        <p id="rowStatus" role="status"></p>
         <!-- jQuery CDN -->
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script>
             $(function () {
                 $("#btn").click(function () {
-                    $("#myTable tr").eq(2).css("background-color", "red");//eq(2), 0,1,2 :- 2 = 3rd Row
+                    const row = $("#myTable > tbody > tr").eq(2);
+                    row.addClass("highlighted");
+                    $("#rowStatus").text(row.text().trim() + " is highlighted.");
                 });
             });
         </script>
