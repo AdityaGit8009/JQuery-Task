@@ -7,32 +7,49 @@
 <body>
 
     <ul id="menu">
-        <li>Main Item
-            <ul class="submenu">
-                <li>Sub Item 1</li>
-                <li>Sub Item 2</li>
-                <li>Sub Item 3</li>
-            </ul>
+        <li>
+            <details>
+                <summary>Main Item</summary>
+                <ul class="submenu">
+                    <li>Sub Item 1</li>
+                    <li>Sub Item 2</li>
+                    <li>Sub Item 3</li>
+                </ul>
+            </details>
         </li>
-        <li>Another Item
-            <ul class="submenu">
-                <li>Option A</li>
-                <li>Option B</li>
-            </ul>
+        <li>
+            <details>
+                <summary>Another Item</summary>
+                <ul class="submenu">
+                    <li>Option A</li>
+                    <li>Option B</li>
+                </ul>
+            </details>
         </li>
     </ul>
     <!-- jQuery CDN -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-        $(function(){
-            $("#menu li").hover(
-                function(){
-                    $(this).children(".submenu").stop().slideDown();
-                },
-                function(){
-                    $(this).children(".submenu").stop().slideUp();
+        $(function () {
+            const menus = $("#menu details");
+            menus.on("pointerenter", function (event) {
+                if (event.originalEvent.pointerType === "mouse") this.open = true;
+            });
+            menus.on("pointerleave", function (event) {
+                if (event.originalEvent.pointerType === "mouse" && !this.contains(document.activeElement)) {
+                    this.open = false;
                 }
-            );
+            });
+            menus.on("focusout", function (event) {
+                if (!this.contains(event.relatedTarget)) this.open = false;
+            });
+            menus.on("keydown", function (event) {
+                if (event.key === "Escape" && this.open) {
+                    this.open = false;
+                    $(this).children("summary").trigger("focus");
+                    event.preventDefault();
+                }
+            });
         });
     </script>
 
