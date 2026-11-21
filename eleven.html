@@ -8,6 +8,7 @@
 
     <body>
 
+        <label for="itemList">Menu item</label>
         <select id="itemList">
             <option value="">-- Select Item --</option>
             <option>Home</option>
@@ -16,20 +17,26 @@
             <option>Contact</option>
         </select>
 
-        <input type="button" id="btnAdd" value="Add to Menu">
+        <input type="button" id="btnAdd" value="Add to Menu" aria-controls="menu" disabled>
 
         <ul id="menu"></ul>
+        <p id="menuStatus" role="status"></p>
 
         <!-- jQuery CDN -->
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
         <script>
             $(function () {
-                $("#btnAdd").click(function () {
-                    var item = $("#itemList").val();
-                    if (item !== "") {
-                        $("#menu").append("<li>" + item + "</li>");
-                    }
+                const choices = $("#itemList");
+                function updateButton() {
+                    $("#btnAdd").prop("disabled", !choices.val());
+                }
+                choices.on("change", updateButton);
+                updateButton();
+                $("#btnAdd").on("click", function () {
+                    const label = choices.find(":selected").prop("label");
+                    $("<li>").text(label).appendTo("#menu");
+                    $("#menuStatus").text(label + " added. Menu items: " + $("#menu > li").length + ".");
                 });
             });
         </script>
