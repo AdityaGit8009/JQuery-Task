@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Even Odd List Coloring</title>
+    <style>
+        #myList .odd { background-color: #176039; color: white; }
+        #myList .even { background-color: #24468f; color: white; }
+    </style>
 </head>
 <body>
     
@@ -20,8 +24,8 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
         $(document).ready(function () {
-            $("#myList li:even").css("background-color", "green");
-            $("#myList li:odd").css("background-color", "blue");
+            $("#myList > li:nth-child(odd)").addClass("odd");
+            $("#myList > li:nth-child(even)").addClass("even");
         });
     </script>
 
