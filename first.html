@@ -6,23 +6,32 @@
     <title>Print Table Using Val() in Jquery</title>
 </head>
 <body>
-    Enter Any Number : 
-    <input type="number" id="num">
-    <input type="button" value="Generate Table" title="Get Table" id="btn">
-    <div id="result"></div>
+    <form id="tableForm" novalidate>
+        <label for="num">Number</label>
+        <input type="number" id="num" step="any" required>
+        <button type="submit" id="btn">Generate Table</button>
+    </form>
+    <div id="result" role="status"></div>
     <!-- jQuery CDN -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-        $(function(){
-            $("#btn").click(function(){
-                var n = $("#num").val();
-                var table = ""
-                for(var i=1; i<10; i++){
-                    table += `${n} x ${i} = ${n*i}<br>`
-                } 
-                $("#result").html(table)
-            })
-        })
+        $(function () {
+            $("#tableForm").on("submit", function (event) {
+                event.preventDefault();
+                const input = $("#num").val();
+                const number = Number(input);
+                const result = $("#result").empty();
+
+                if (input === "" || !Number.isFinite(number)) {
+                    result.text("Enter a number to generate its table.");
+                    return;
+                }
+
+                for (let factor = 1; factor <= 10; factor++) {
+                    $("<div>").text(number + " x " + factor + " = " + (number * factor)).appendTo(result);
+                }
+            });
+        });
     </script>
 </body>
 </html>
