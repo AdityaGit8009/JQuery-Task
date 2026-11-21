@@ -1,43 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Input Validation</title>
     <style>
-        .errormsg {
-            color: red;
-            font-size: 14px;
-            display: none;
-            margin: 0 0 6px 0;
-        }
+        #nameError.error { color: #a11; }
     </style>
 </head>
 
 <body>
-    <h2>Fill Your Details</h2><br><br>
-
-    Enter Your Name
-    <input type="text" id="name" />
-    <p class="errormsg" id="nameError">Please fill your name</p><br>
-    
-    <input type="button" id="submitBtn" value="Submit">
+    <h1>Fill in your details</h1>
+    <form id="details" novalidate>
+        <label for="name">Your name</label>
+        <input type="text" id="name" autocomplete="name" aria-describedby="nameError" required>
+        <button type="submit" id="submitBtn">Check name</button>
+        <p id="nameError" role="status"></p>
+    </form>
     
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-        $(function(){
-            $("#submitBtn").click(function(){
-                var name = $("#name").val().trim();
-                var valid = true;
+        $(function () {
+            $("#details").on("submit", function (event) {
+                event.preventDefault();
+                const input = $("#name");
+                const valid = input.val().trim() !== "";
+                input.attr("aria-invalid", String(!valid));
+                $("#nameError").toggleClass("error", !valid)
+                    .text(valid ? "Name accepted." : "Enter your name.");
+                if (!valid) input.trigger("focus");
+            });
 
-                if(name === ""){
-                    $("#nameError").show();
-                    valid = false;
-                } else {
-                    $("#nameError").hide();
-                }
-
-                if(valid){
-                    alert("Form submitted successfully!");
-                }
+            $("#name").on("input", function () {
+                $(this).removeAttr("aria-invalid");
+                $("#nameError").empty();
             });
         });
     </script>
