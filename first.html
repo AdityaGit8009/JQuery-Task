@@ -27,6 +27,11 @@
                     return;
                 }
 
+                if (!Number.isFinite(number * 10)) {
+                    result.text("Enter a smaller number so every product fits in the supported number range.");
+                    return;
+                }
+
                 for (let factor = 1; factor <= 10; factor++) {
                     $("<div>").text(number + " x " + factor + " = " + (number * factor)).appendTo(result);
                 }
