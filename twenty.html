@@ -41,12 +41,19 @@
                     }
                 }
 
+                const input = $("#url");
+                const message = $("#msg");
+
+                input.on("input", function () {
+                    input.removeAttr("aria-invalid");
+                    message.empty();
+                });
+
                 $("#websiteForm").on("submit", function (event) {
                     event.preventDefault();
-                    const input = $("#url");
                     const valid = isWebsite(input.val().trim());
                     input.attr("aria-invalid", String(!valid));
-                    $("#msg").text(valid ? "Valid website address." : "Enter a valid HTTP or HTTPS website address.");
+                    message.text(valid ? "Valid website address." : "Enter a valid HTTP or HTTPS website address.");
                 });
             });
         </script>
