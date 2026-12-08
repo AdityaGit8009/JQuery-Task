@@ -2,6 +2,8 @@
 
 A collection of 21 standalone jQuery exercises. The [exercise index](index.html) links to each example in its original order.
 
+[Open the live demo on Vercel](https://adityagit-jquery-exercises.vercel.app)
+
 ## Local preview
 
 From the repository root, run the following command, then open [localhost on port 8000](http://localhost:8000/).
